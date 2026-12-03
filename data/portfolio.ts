@@ -1,27 +1,6 @@
-export type ProjectStatus = "Featured" | "Completed" | "In progress" | "Lab";
-export type ProjectAccent = "azure" | "aws" | "kubernetes" | "cloud";
+import type { Project, TimelineEntry } from "@/lib/types";
 
-export type Project = {
-  title: string;
-  description: string;
-  technologies: string[];
-  flow: string[];
-  status: ProjectStatus;
-  accent: ProjectAccent;
-  featured: boolean;
-  enabled: boolean;
-  repositoryUrl: string;
-  liveUrl: string;
-};
-
-export type TimelineEntry = {
-  type: "experience" | "education";
-  organization: string;
-  role: string;
-  date: string;
-  summary: string;
-  highlights: string[];
-};
+export type { Project, ProjectAccent, ProjectStatus, TimelineEntry } from "@/lib/types";
 
 export const portfolio = {
   profile: {

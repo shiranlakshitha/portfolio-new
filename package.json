@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "latest",
@@ -15,6 +16,7 @@
     "@hugeicons/react": "^1.1.10",
     "clsx": "latest",
     "lucide-react": "latest",
+    "mongoose": "^9.13.2",
     "motion": "latest",
     "next": "latest",
     "react": "latest",
@@ -28,6 +30,7 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "tailwindcss": "latest",
+    "tsx": "^4.23.15",
     "typescript": "latest"
   }
 }

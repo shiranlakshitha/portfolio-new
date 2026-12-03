@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BriefcaseBusiness, GraduationCap, Check } from "lucide-react";
 import { useRef } from "react";
-import type { TimelineEntry } from "@/data/portfolio";
+import type { TimelineEntry } from "@/lib/types";
 
 // Adapted from Aceternity UI's scroll-following Timeline component.
 export function Timeline({ entries }: { entries: readonly TimelineEntry[] }) {

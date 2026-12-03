@@ -8,7 +8,7 @@ import { VscAzure } from "react-icons/vsc";
 
 import Carousel from "@/components/Carousel";
 import { BrandIcon } from "@/components/brand-icon";
-import type { Project, ProjectAccent } from "@/data/portfolio";
+import type { Project, ProjectAccent } from "@/lib/types";
 
 const accentStyles: Record<
   ProjectAccent,

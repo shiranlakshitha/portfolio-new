@@ -18,6 +18,9 @@ import { CloudOrbit } from "@/components/cloud-orbit";
 import { DeploymentDiagram } from "@/components/deployment-diagram";
 import { ProjectCarousel } from "@/components/project-carousel";
 import { navigation, portfolio } from "@/data/portfolio";
+import { getProjects, getTimelineEntries } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 const skillIcons = {
   Cloud,
@@ -46,8 +49,11 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: stri
   );
 }
 
-export default function Home() {
-  const projects = portfolio.projects.filter((project) => project.enabled);
+export default async function Home() {
+  const [projects, timelineEntries] = await Promise.all([
+    getProjects(),
+    getTimelineEntries(),
+  ]);
 
   return (
     <main className="overflow-hidden">
@@ -177,7 +183,7 @@ export default function Home() {
       <section id="experience" className="scroll-mt-20 border-y border-white/5 bg-[#0D192A] py-24 sm:py-32">
         <div className="site-container">
           <SectionHeading eyebrow="Experience & education" title="Learning through teams, products, and practice." copy="Software engineering experience alongside an ongoing transition into cloud engineering and DevOps." />
-          <Timeline entries={portfolio.timeline} />
+          <Timeline entries={timelineEntries} />
         </div>
       </section>
 
