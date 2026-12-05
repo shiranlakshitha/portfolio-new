@@ -1,8 +1,8 @@
 import {
   ArrowDownRight,
-  Boxes,
   Braces,
   Cloud,
+  Database,
   Download,
   Mail,
   ServerCog,
@@ -18,22 +18,19 @@ import { CloudOrbit } from "@/components/cloud-orbit";
 import { DeploymentDiagram } from "@/components/deployment-diagram";
 import { ProjectCarousel } from "@/components/project-carousel";
 import { navigation, portfolio } from "@/data/portfolio";
-import { getProjects, getTimelineEntries } from "@/lib/api";
-
-export const dynamic = "force-dynamic";
 
 const skillIcons = {
-  Cloud,
-  "Containers & orchestration": Boxes,
-  "CI/CD & infrastructure": ServerCog,
-  Development: Braces,
+  "Frontend & Full-Stack": Braces,
+  "Backend & Databases": Database,
+  "Cloud & Containers": Cloud,
+  "CI/CD & Infrastructure": ServerCog,
 } as const;
 
 const skillDescriptions = {
-  Cloud: "Platforms and managed cloud services",
-  "Containers & orchestration": "Packaging and workload orchestration",
-  "CI/CD & infrastructure": "Delivery automation and infrastructure",
-  Development: "Application and data foundations",
+  "Frontend & Full-Stack": "Modern web interfaces and full-stack apps",
+  "Backend & Databases": "REST APIs, services, and data storage",
+  "Cloud & Containers": "Cloud platforms, containers, and orchestration",
+  "CI/CD & Infrastructure": "Delivery automation and server infrastructure",
 } as const;
 
 function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
@@ -49,12 +46,7 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: stri
   );
 }
 
-export default async function Home() {
-  const [projects, timelineEntries] = await Promise.all([
-    getProjects(),
-    getTimelineEntries(),
-  ]);
-
+export default function Home() {
   return (
     <main className="overflow-hidden">
       <a href="#content" className="focus-ring fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-[#38BDF8] px-4 py-2 font-semibold text-[#08111F] transition focus:translate-y-0">
@@ -123,9 +115,9 @@ export default async function Home() {
             <p className="text-xl leading-9 text-slate-200 sm:text-2xl sm:leading-10">{portfolio.profile.about}</p>
             <div className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/8 bg-white/8 sm:grid-cols-3">
               {[
-                ["01", "Build", "Develop practical applications"],
+                ["01", "Build", "Develop full-stack applications"],
                 ["02", "Automate", "Create repeatable delivery"],
-                ["03", "Operate", "Learn reliable cloud systems"],
+                ["03", "Operate", "Run reliable cloud systems"],
               ].map(([number, title, copy]) => (
                   <div key={number} className="bg-[#111F33] p-6">
                   <span className="font-mono text-[0.65rem] text-sky-300">{number}</span>
@@ -140,14 +132,14 @@ export default async function Home() {
 
       <section id="projects" className="scroll-mt-20 border-y border-white/5 bg-[#0D192A] py-24 sm:py-32">
         <div className="site-container">
-          <SectionHeading eyebrow="Selected projects" title="Infrastructure practice, made tangible." copy="Hands-on projects focused on the path from a code change to a running container." />
-          <ProjectCarousel projects={projects} />
+          <SectionHeading eyebrow="Selected projects" title="Full-stack apps, shipped to the cloud." copy="Hands-on projects connecting application development with containers, CI/CD pipelines, and cloud deployments." />
+          <ProjectCarousel />
         </div>
       </section>
 
       <section id="skills" className="scroll-mt-20 py-24 sm:py-32">
         <div className="site-container">
-          <SectionHeading eyebrow="Toolkit" title="Tools I’m learning by using." copy="A practical stack across cloud platforms, delivery automation, containers, and application development." />
+          <SectionHeading eyebrow="Toolkit" title="Tools I’m learning by using." copy="A practical stack spanning full-stack web development, APIs, containers, delivery automation, and cloud platforms." />
 
           <CloudOrbit />
 
@@ -182,8 +174,8 @@ export default async function Home() {
 
       <section id="experience" className="scroll-mt-20 border-y border-white/5 bg-[#0D192A] py-24 sm:py-32">
         <div className="site-container">
-          <SectionHeading eyebrow="Experience & education" title="Learning through teams, products, and practice." copy="Software engineering experience alongside an ongoing transition into cloud engineering and DevOps." />
-          <Timeline entries={timelineEntries} />
+          <SectionHeading eyebrow="Experience & education" title="Learning through teams, products, and practice." copy="Software engineering internship experience combined with full-stack development, cloud engineering, and DevOps practice." />
+          <Timeline />
         </div>
       </section>
 
@@ -194,10 +186,10 @@ export default async function Home() {
             <div className="relative max-w-3xl">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-300">Let’s connect</p>
               <h2 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-                Looking for someone ready to grow into cloud and DevOps work?
+                Looking for someone ready to build full-stack apps and ship them to the cloud?
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                I’m interested in cloud, DevOps, and infrastructure internship opportunities where I can contribute, learn from experienced engineers, and keep building practical delivery skills.
+                I’m interested in full-stack, cloud, and DevOps internship opportunities where I can contribute to product engineering, learn from experienced engineers, and keep building reliable systems.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">

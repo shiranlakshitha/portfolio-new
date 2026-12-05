@@ -6,15 +6,30 @@ import "./globals.css";
 import { portfolio } from "@/data/portfolio";
 
 const description =
-  "Shiran Lakshitha is a Computer Science undergraduate building practical cloud, DevOps, container, and CI/CD skills across AWS and Azure.";
+  "Shiran Lakshitha is a Computer Science undergraduate building full-stack web applications alongside practical cloud, DevOps, container, and CI/CD skills across AWS and Azure.";
 
 export const metadata: Metadata = {
-  title: `${portfolio.profile.name} — Cloud & DevOps Portfolio`,
+  title: `${portfolio.profile.name} — Full-Stack & Cloud Portfolio`,
   description,
-  keywords: ["Shiran Lakshitha", "Cloud Engineering", "DevOps", "AWS", "Azure", "Docker", "Kubernetes"],
+  keywords: [
+    "Shiran Lakshitha",
+    "Full-Stack Development",
+    "Cloud Engineering",
+    "DevOps",
+    "Next.js",
+    ".NET Web API",
+    "Express.js",
+    "MongoDB",
+    "SQL Server",
+    "TypeScript",
+    "AWS",
+    "Azure",
+    "Docker",
+    "Kubernetes",
+  ],
   authors: [{ name: portfolio.profile.name }],
   openGraph: {
-    title: `${portfolio.profile.name} — Cloud & DevOps Portfolio`,
+    title: `${portfolio.profile.name} — Full-Stack & Cloud Portfolio`,
     description,
     type: "website",
     locale: "en_US",
@@ -22,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolio.profile.name} — Cloud & DevOps Portfolio`,
+    title: `${portfolio.profile.name} — Full-Stack & Cloud Portfolio`,
     description,
   },
 };

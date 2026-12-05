@@ -35,8 +35,11 @@ export function FloatingNav({ navItems, socialLinks }: { navItems: NavItem[]; so
       className="fixed inset-x-0 top-4 z-50 mx-auto w-[calc(100%-2rem)] max-w-[56rem] rounded-2xl border border-white/10 bg-[#08111F]/90 shadow-[0_16px_60px_rgba(0,0,0,0.38)] backdrop-blur-xl md:rounded-full"
     >
       <div className="flex h-14 items-center justify-between px-3 pl-5 md:px-5">
-        <a href="#home" className="focus-ring font-mono text-sm font-semibold tracking-[0.14em] text-sky-300">
-          SL<span className="text-white/35">/</span>
+        <a
+          href="#home"
+          className="focus-ring whitespace-nowrap font-mono text-xs font-semibold tracking-[0.12em] text-sky-300 sm:text-sm"
+        >
+          SHIRAN LAKSHITHA
         </a>
 
         <div className="hidden items-center gap-1 md:flex">

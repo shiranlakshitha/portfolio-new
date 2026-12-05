@@ -1,5 +1,4 @@
 import type { Types } from "mongoose";
-import { portfolio } from "@/data/portfolio";
 import { ProjectModel } from "@/lib/models/Project";
 import { TimelineEntryModel } from "@/lib/models/TimelineEntry";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -39,49 +38,22 @@ function serializeTimelineEntry(doc: LeanDoc & Omit<TimelineEntry, "id">): Timel
   };
 }
 
-async function queryWithFallback<T>(
-  label: string,
-  loader: () => Promise<T[]>,
-  fallback: T[],
-): Promise<T[]> {
-  try {
-    const db = await connectToDatabase();
-    if (!db) {
-      return fallback;
-    }
+export async function getProjects(): Promise<Project[]> {
+  await connectToDatabase();
 
-    const items = await loader();
-    return items.length > 0 ? items : fallback;
-  } catch (error) {
-    console.warn(`Unable to load ${label} from MongoDB. Using local content instead.`, error);
-    return fallback;
-  }
+  const docs = await ProjectModel.find({ enabled: { $ne: false } })
+    .sort({ order: 1, createdAt: 1 })
+    .lean<(LeanDoc & Omit<Project, "id">)[]>();
+
+  return docs.map(serializeProject);
 }
 
-export function getProjects(): Promise<Project[]> {
-  const fallback = portfolio.projects.filter((project) => project.enabled);
+export async function getTimelineEntries(): Promise<TimelineEntry[]> {
+  await connectToDatabase();
 
-  return queryWithFallback(
-    "projects",
-    async () => {
-      const docs = await ProjectModel.find({ enabled: { $ne: false } })
-        .sort({ order: 1, createdAt: 1 })
-        .lean<(LeanDoc & Omit<Project, "id">)[]>();
-      return docs.map(serializeProject);
-    },
-    [...fallback],
-  );
-}
+  const docs = await TimelineEntryModel.find()
+    .sort({ order: 1, createdAt: 1 })
+    .lean<(LeanDoc & Omit<TimelineEntry, "id">)[]>();
 
-export function getTimelineEntries(): Promise<TimelineEntry[]> {
-  return queryWithFallback(
-    "timeline",
-    async () => {
-      const docs = await TimelineEntryModel.find()
-        .sort({ order: 1, createdAt: 1 })
-        .lean<(LeanDoc & Omit<TimelineEntry, "id">)[]>();
-      return docs.map(serializeTimelineEntry);
-    },
-    [...portfolio.timeline],
-  );
+  return docs.map(serializeTimelineEntry);
 }

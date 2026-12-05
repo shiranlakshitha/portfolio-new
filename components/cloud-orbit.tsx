@@ -3,10 +3,13 @@ import { DiMsqlServer } from "react-icons/di";
 import { FaAws, FaGithub } from "react-icons/fa6";
 import {
   SiDocker,
+  SiDotnet,
+  SiExpress,
   SiGit,
   SiGithubactions,
   SiKubernetes,
   SiLinux,
+  SiMongodb,
   SiNextdotjs,
   SiNginx,
   SiNodedotjs,
@@ -25,7 +28,7 @@ export function CloudOrbit() {
     <div
       className="relative col-span-full flex h-[26rem] w-full items-center justify-center overflow-hidden rounded-[1.75rem] border border-white/8 bg-[#0B1728] [perspective:900px] sm:h-[28rem]"
       role="img"
-      aria-label="Multi-cloud engineering ecosystem connecting AWS, Azure, containers, infrastructure, delivery automation, and application development"
+      aria-label="Full-stack and multi-cloud engineering ecosystem connecting Next.js, .NET Web API, Express.js, MongoDB, SQL Server, AWS, Azure, containers, and delivery automation"
     >
       <div
         className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.14),transparent_45%),linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:auto,28px_28px,28px_28px]"
@@ -35,10 +38,10 @@ export function CloudOrbit() {
       <div className="absolute inset-y-[12%] left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-sky-300/10 to-transparent" aria-hidden="true" />
 
       <span className="absolute left-5 top-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-slate-500">
-        Cloud ecosystem
+        Full-stack & cloud
       </span>
       <span className="absolute right-5 top-5 rounded-full border border-sky-300/10 bg-sky-300/5 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-sky-300/70">
-        15 tools · 3 layers
+        18 tools · 3 layers
       </span>
 
       <div className="absolute left-6 top-1/2 z-20 hidden w-44 -translate-y-1/2 flex-col rounded-2xl border border-white/8 bg-[#08111F]/80 p-4 shadow-2xl backdrop-blur-md md:flex">
@@ -121,6 +124,15 @@ export function CloudOrbit() {
             </span>
             <span className={`${iconShell} text-[#61DAFB]`} title="React">
               <SiReact className="size-5" />
+            </span>
+            <span className={`${iconShell} text-[#7C5CFF]`} title=".NET Web API">
+              <SiDotnet className="size-5" />
+            </span>
+            <span className={`${iconShell} text-[#E2E8F0]`} title="Express.js">
+              <SiExpress className="size-5" />
+            </span>
+            <span className={`${iconShell} text-[#47A248]`} title="MongoDB">
+              <SiMongodb className="size-5" />
             </span>
             <span className={`${iconShell} text-[#CC2927]`} title="SQL Server">
               <DiMsqlServer className="size-6" />

@@ -5,11 +5,11 @@ export type { Project, ProjectAccent, ProjectStatus, TimelineEntry } from "@/lib
 export const portfolio = {
   profile: {
     name: "Shiran Lakshitha",
-    title: "Computer Science Undergraduate · Cloud & DevOps",
+    title: "Computer Science Undergraduate · Full-Stack & Cloud",
     intro:
-      "I’m a Computer Science undergraduate with software engineering internship experience. I’m developing my cloud and DevOps skills by containerizing applications, building CI/CD pipelines, and practicing cloud deployments on AWS and Azure.",
+      "I’m a Computer Science undergraduate with software engineering internship experience. I build full-stack web applications and pair them with practical cloud and DevOps workflows—containerizing services, automating CI/CD pipelines, and deploying across AWS and Azure.",
     about:
-      "I started in software development, where I learned how applications are built, tested, and improved with a team. I’m now moving deeper into cloud engineering and DevOps—learning how to package applications, automate delivery, and run them reliably. I’m pursuing a BSc (Hons) in Computer Science in the Software Engineering stream, and I’m looking for opportunities to grow through practical cloud and infrastructure work.",
+      "I started in software development, where I learned how applications are built, tested, and improved with a team. Today I work across the full stack—building interfaces, APIs, and data layers—while developing my cloud and DevOps skills to package, automate, and run applications reliably. I’m pursuing a BSc (Hons) in Computer Science in the Software Engineering stream, and I’m looking for opportunities to grow across full-stack development and cloud infrastructure.",
   },
   social: {
     email: "",
@@ -75,10 +75,10 @@ export const portfolio = {
     },
   ] satisfies Project[],
   skills: [
-    { category: "Cloud", items: ["AWS", "Azure"] },
-    { category: "Containers & orchestration", items: ["Docker", "Docker Compose", "Kubernetes"] },
-    { category: "CI/CD & infrastructure", items: ["GitHub Actions", "Terraform basics", "Linux", "Nginx"] },
-    { category: "Development", items: ["Next.js", "React", "TypeScript", "Node.js", "SQL Server"] },
+    { category: "Frontend & Full-Stack", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+    { category: "Backend & Databases", items: [".NET Web API", "Node.js", "Express.js", "MongoDB", "SQL Server"] },
+    { category: "Cloud & Containers", items: ["AWS", "Azure", "Docker", "Docker Compose", "Kubernetes"] },
+    { category: "CI/CD & Infrastructure", items: ["GitHub Actions", "Terraform basics", "Linux", "Nginx"] },
   ],
   timeline: [
     {

@@ -1,6 +1,6 @@
 # Shiran Lakshitha — Portfolio
 
-A responsive single-page portfolio for a Computer Science undergraduate focused on Cloud Engineering and DevOps. Built with Next.js App Router, TypeScript, Tailwind CSS, Motion, and Lucide icons.
+A responsive single-page portfolio for a Computer Science undergraduate focused on Full-Stack Development, Cloud Engineering, and DevOps. Built with Next.js App Router, TypeScript, Tailwind CSS, Motion, and Lucide icons.
 
 The visual system uses a **Multi-Cloud Midnight** palette: midnight infrastructure backgrounds, sky-blue interface accents, AWS orange, Azure blue, Kubernetes blue, and green pipeline success states.
 

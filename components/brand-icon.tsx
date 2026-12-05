@@ -4,13 +4,17 @@ import { DiMsqlServer } from "react-icons/di";
 import { FaAws } from "react-icons/fa6";
 import {
   SiDocker,
+  SiDotnet,
+  SiExpress,
   SiGithubactions,
   SiKubernetes,
   SiLinux,
+  SiMongodb,
   SiNextdotjs,
   SiNginx,
   SiNodedotjs,
   SiReact,
+  SiTailwindcss,
   SiTerraform,
   SiTypescript,
 } from "react-icons/si";
@@ -40,7 +44,12 @@ const brands: Record<string, BrandDefinition> = {
   "Next.js": { Icon: SiNextdotjs, color: "#F5F7FA" },
   React: { Icon: SiReact, color: "#61DAFB" },
   TypeScript: { Icon: SiTypescript, color: "#3178C6" },
+  "Tailwind CSS": { Icon: SiTailwindcss, color: "#38BDF8" },
+  ".NET Web API": { Icon: SiDotnet, color: "#7C5CFF" },
+  ".NET": { Icon: SiDotnet, color: "#7C5CFF" },
   "Node.js": { Icon: SiNodedotjs, color: "#5FA04E" },
+  "Express.js": { Icon: SiExpress, color: "#E2E8F0" },
+  MongoDB: { Icon: SiMongodb, color: "#47A248" },
   "SQL Server": { Icon: DiMsqlServer, color: "#CC2927" },
 };
 

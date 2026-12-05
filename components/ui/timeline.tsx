@@ -4,9 +4,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { BriefcaseBusiness, GraduationCap, Check } from "lucide-react";
 import { useRef } from "react";
 import type { TimelineEntry } from "@/lib/types";
+import { useApiList } from "@/lib/use-api-list";
 
-// Adapted from Aceternity UI's scroll-following Timeline component.
-export function Timeline({ entries }: { entries: readonly TimelineEntry[] }) {
+function TimelineList({ entries }: { entries: readonly TimelineEntry[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -28,7 +28,7 @@ export function Timeline({ entries }: { entries: readonly TimelineEntry[] }) {
         {entries.map((entry, index) => {
           const Icon = entry.type === "experience" ? BriefcaseBusiness : GraduationCap;
           return (
-            <article key={`${entry.organization}-${entry.role}`} className="relative grid gap-3 pl-14 md:grid-cols-[13rem_1fr] md:gap-8 md:pl-0">
+            <article key={entry.id ?? `${entry.organization}-${entry.role}`} className="relative grid gap-3 pl-14 md:grid-cols-[13rem_1fr] md:gap-8 md:pl-0">
               <div className="md:sticky md:top-28 md:h-fit md:pr-5 md:text-right">
                 <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.2em] text-sky-300">
                   {entry.type === "experience" ? "Experience" : "Education"}
@@ -67,4 +67,35 @@ export function Timeline({ entries }: { entries: readonly TimelineEntry[] }) {
       </div>
     </div>
   );
+}
+
+// Adapted from Aceternity UI's scroll-following Timeline component.
+export function Timeline() {
+  const { data: entries, loading, error } = useApiList<TimelineEntry>("/api/experience/");
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-5xl rounded-3xl border border-white/8 bg-[#172A42] p-8 text-center text-sm text-slate-400">
+        Loading experience &amp; education...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mx-auto max-w-5xl rounded-3xl border border-rose-400/20 bg-[#172A42] p-8 text-center text-sm text-rose-300">
+        Unable to load experience: {error}
+      </div>
+    );
+  }
+
+  if (entries.length === 0) {
+    return (
+      <div className="mx-auto max-w-5xl rounded-3xl border border-white/8 bg-[#172A42] p-8 text-center text-sm text-slate-400">
+        No experience or education entries available yet.
+      </div>
+    );
+  }
+
+  return <TimelineList entries={entries} />;
 }

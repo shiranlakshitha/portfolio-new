@@ -5,12 +5,7 @@ import { TimelineEntryModel } from "@/lib/models/TimelineEntry";
 import { connectToDatabase } from "@/lib/mongodb";
 
 async function seed() {
-  const db = await connectToDatabase();
-  if (!db) {
-    console.error("MONGODB_URI is not set. Add it to .env.local before running the seed script.");
-    process.exitCode = 1;
-    return;
-  }
+  await connectToDatabase();
 
   const projectOps = portfolio.projects.map((project, index) => ({
     updateOne: {

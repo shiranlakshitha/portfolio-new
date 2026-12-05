@@ -20,12 +20,11 @@ if (!globalThis.__mongooseCache) {
 
 /**
  * Connects to MongoDB using a cached global Mongoose connection.
- * Returns null when MONGODB_URI is not configured so static fallbacks still work.
  */
-export async function connectToDatabase(): Promise<typeof mongoose | null> {
+export async function connectToDatabase(): Promise<typeof mongoose> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) {
-    return null;
+    throw new Error("MONGODB_URI is not configured in the environment.");
   }
 
   if (cache.conn) {

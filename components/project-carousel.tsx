@@ -9,6 +9,7 @@ import { VscAzure } from "react-icons/vsc";
 import Carousel from "@/components/Carousel";
 import { BrandIcon } from "@/components/brand-icon";
 import type { Project, ProjectAccent } from "@/lib/types";
+import { useApiList } from "@/lib/use-api-list";
 
 const accentStyles: Record<
   ProjectAccent,
@@ -76,7 +77,7 @@ function ProjectSlide({ project, index, total }: { project: Project; index: numb
 
           <div className="mt-7 sm:mt-8 lg:mt-10">
             <p className={`font-mono text-[0.66rem] uppercase tracking-[0.2em] ${accent.label}`}>
-              Cloud deployment case study
+              Full-stack & cloud case study
             </p>
             <h3 className="mt-3 max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl lg:text-4xl">
               {project.title}
@@ -160,12 +161,37 @@ function ProjectSlide({ project, index, total }: { project: Project; index: numb
   );
 }
 
-export function ProjectCarousel({ projects }: { projects: Project[] }) {
+export function ProjectCarousel() {
+  const { data: projects, loading, error } = useApiList<Project>("/api/projects/");
   const [activeIndex, setActiveIndex] = useState(0);
   const items = useMemo(
-    () => projects.map((project, index) => <ProjectSlide key={project.title} project={project} index={index} total={projects.length} />),
+    () => projects.map((project, index) => <ProjectSlide key={project.id ?? project.title} project={project} index={index} total={projects.length} />),
     [projects],
   );
+
+  if (loading) {
+    return (
+      <div className="rounded-[1.75rem] border border-white/8 bg-[#111F33] p-8 text-center text-sm text-slate-400">
+        Loading projects...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-[1.75rem] border border-rose-400/20 bg-[#111F33] p-8 text-center text-sm text-rose-300">
+        Unable to load projects: {error}
+      </div>
+    );
+  }
+
+  if (projects.length === 0) {
+    return (
+      <div className="rounded-[1.75rem] border border-white/8 bg-[#111F33] p-8 text-center text-sm text-slate-400">
+        No projects available yet.
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -206,7 +232,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
         autoplay={false}
         loop={false}
         draggable
-        ariaLabel="Selected cloud and DevOps projects"
+        ariaLabel="Selected full-stack and cloud projects"
         className="project-carousel px-1 sm:px-3"
         style={
           {
