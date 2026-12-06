@@ -75,10 +75,6 @@ export default function Home() {
         </div>
         <div id="content" className="site-container relative z-10 grid items-center gap-14 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-24">
           <div className="[text-shadow:0_2px_18px_rgba(8,17,31,0.95)]">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-[#08111F]/80 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.19em] text-sky-200 shadow-lg backdrop-blur-md">
-              <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" aria-hidden="true" />
-              Open to internship opportunities
-            </p>
             <BlurText text={portfolio.profile.name} className="max-w-3xl text-[clamp(3.35rem,8vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.065em] text-white" />
             <p className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-sky-200 sm:text-sm">
               {portfolio.profile.title}
@@ -214,7 +210,6 @@ export default function Home() {
               <FaLinkedinIn className="size-4" aria-hidden="true" /> LinkedIn
             </a>
           </div>
-          <p className="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em]"><TerminalSquare className="size-4" /> Built for the next deployment</p>
         </div>
       </footer>
     </main>
