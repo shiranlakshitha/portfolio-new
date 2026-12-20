@@ -1,5 +1,5 @@
 export const PROJECT_STATUSES = ["Featured", "Completed", "In progress", "Lab"] as const;
-export const PROJECT_ACCENTS = ["azure", "aws", "kubernetes", "cloud"] as const;
+export const PROJECT_ACCENTS = ["azure", "aws", "kubernetes", "cloud", "fullstack"] as const;
 export const TIMELINE_TYPES = ["experience", "education"] as const;
 
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];

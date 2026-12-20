@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties } from "react";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Cloud, ExternalLink, Layers, type LucideIcon } from "lucide-react";
+import type { IconType } from "react-icons";
 import { FaAws, FaGithub } from "react-icons/fa6";
 import { SiKubernetes } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
@@ -43,18 +44,26 @@ const accentStyles: Record<
     badge: "border-sky-400/20 bg-sky-400/10 text-sky-200",
     line: "from-sky-400/70 to-sky-400/10",
   },
+  fullstack: {
+    icon: "border-[#10B981]/30 bg-[#10B981]/12 text-[#34D399]",
+    glow: "bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.2),transparent_44%)]",
+    label: "text-[#34D399]",
+    badge: "border-[#10B981]/25 bg-[#10B981]/10 text-[#6EE7B7]",
+    line: "from-[#10B981]/70 to-[#10B981]/10",
+  },
 };
 
-const projectIcons = {
+const projectIcons: Record<ProjectAccent, IconType | LucideIcon> = {
   azure: VscAzure,
   aws: FaAws,
   kubernetes: SiKubernetes,
-  cloud: VscAzure,
-} as const;
+  cloud: Cloud,
+  fullstack: Layers,
+};
 
 function ProjectSlide({ project, index, total }: { project: Project; index: number; total: number }) {
-  const Icon = projectIcons[project.accent];
-  const accent = accentStyles[project.accent];
+  const Icon = projectIcons[project.accent] ?? projectIcons.cloud;
+  const accent = accentStyles[project.accent] ?? accentStyles.cloud;
 
   return (
     <article className="relative h-full w-full overflow-hidden rounded-[1.75rem] border border-white/8 bg-[#111F33] shadow-[0_28px_90px_rgba(0,0,0,0.34)]">
