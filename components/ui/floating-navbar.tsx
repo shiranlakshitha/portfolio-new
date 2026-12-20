@@ -1,19 +1,30 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useReducedMotion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import type { ResumeLink } from "@/lib/types";
+import { useResume } from "@/lib/use-resume";
 
 type NavItem = { name: string; href: string };
 type SocialLinks = { github?: string; linkedin?: string };
 
 // Aceternity UI Floating Navbar pattern: hides while scrolling down and returns on scroll up.
-export function FloatingNav({ navItems, socialLinks }: { navItems: NavItem[]; socialLinks?: SocialLinks }) {
+export function FloatingNav({
+  navItems,
+  socialLinks,
+  initialResume,
+}: {
+  navItems: NavItem[];
+  socialLinks?: SocialLinks;
+  initialResume?: ResumeLink;
+}) {
   const { scrollY } = useScroll();
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [open, setOpen] = useState(false);
+  const resume = useResume(initialResume);
 
   useMotionValueEvent(scrollY, "change", (current) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -75,6 +86,28 @@ export function FloatingNav({ navItems, socialLinks }: { navItems: NavItem[]; so
               <FaLinkedinIn className="size-[1.1rem]" aria-hidden="true" />
             </a>
           )}
+          {resume?.enabled !== false &&
+            (resume?.url ? (
+              <a
+                href={resume.url}
+                target="_blank"
+                rel="noreferrer"
+                download
+                className="focus-ring ml-1 inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/40 hover:bg-sky-400/20 hover:text-white"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                Resume
+              </a>
+            ) : (
+              <span
+                title="Add your resume URL in MongoDB (resumes collection)"
+                aria-disabled="true"
+                className="ml-1 inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-400"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                Resume
+              </span>
+            ))}
         </div>
 
         <button
@@ -133,6 +166,27 @@ export function FloatingNav({ navItems, socialLinks }: { navItems: NavItem[]; so
                   <FaLinkedinIn className="size-4" aria-hidden="true" /> LinkedIn
                 </a>
               )}
+              {resume?.enabled !== false &&
+                (resume?.url ? (
+                  <a
+                    href={resume.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    onClick={() => setOpen(false)}
+                    className="focus-ring col-span-2 inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/25 bg-sky-400/10 px-4 py-3 text-sm font-semibold text-sky-200"
+                  >
+                    <Download className="size-4" aria-hidden="true" /> {resume.label || "Download Resume"}
+                  </a>
+                ) : (
+                  <span
+                    title="Add your resume URL in MongoDB (resumes collection)"
+                    aria-disabled="true"
+                    className="col-span-2 inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-400"
+                  >
+                    <Download className="size-4" aria-hidden="true" /> {resume?.label || "Download Resume"}
+                  </span>
+                ))}
             </div>
           </motion.div>
         )}

@@ -3,7 +3,6 @@ import {
   Braces,
   Cloud,
   Database,
-  Download,
   Mail,
   ServerCog,
   TerminalSquare,
@@ -17,6 +16,7 @@ import { Timeline } from "@/components/ui/timeline";
 import { CloudOrbit } from "@/components/cloud-orbit";
 import { DeploymentDiagram } from "@/components/deployment-diagram";
 import { ProjectCarousel } from "@/components/project-carousel";
+import { ResumeDownloadButton } from "@/components/resume-download-button";
 import { navigation, portfolio } from "@/data/portfolio";
 
 const skillIcons = {
@@ -52,7 +52,7 @@ export default function Home() {
       <a href="#content" className="focus-ring fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-[#38BDF8] px-4 py-2 font-semibold text-[#08111F] transition focus:translate-y-0">
         Skip to content
       </a>
-      <FloatingNav navItems={navigation} socialLinks={portfolio.social} />
+      <FloatingNav navItems={navigation} socialLinks={portfolio.social} initialResume={portfolio.cv} />
 
       <section id="home" className="relative isolate flex min-h-screen scroll-mt-24 items-center border-b border-white/5 pt-28">
         <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -192,7 +192,7 @@ export default function Home() {
                 {portfolio.social.email && <a className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-5 py-3 text-sm font-semibold text-[#08111F] hover:bg-sky-300" href={`mailto:${portfolio.social.email}`}><Mail className="size-4" />Email me</a>}
                 {portfolio.social.github && <a className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/12 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5" href={portfolio.social.github} target="_blank" rel="noreferrer"><FaGithub className="size-4" aria-hidden="true" />GitHub</a>}
                 {portfolio.social.linkedin && <a className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/12 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5" href={portfolio.social.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn className="size-4" aria-hidden="true" />LinkedIn</a>}
-                {portfolio.cv.url && <a className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/12 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5" href={portfolio.cv.url} download><Download className="size-4" />{portfolio.cv.label}</a>}
+                <ResumeDownloadButton fallback={portfolio.cv} />
               </div>
             </div>
           </div>

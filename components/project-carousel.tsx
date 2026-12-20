@@ -195,25 +195,6 @@ export function ProjectCarousel() {
 
   return (
     <div>
-      <nav className="mb-6 flex gap-2 overflow-x-auto pb-2" aria-label="Choose a project">
-        {projects.map((project, index) => (
-          <button
-            key={project.title}
-            type="button"
-            aria-current={index === activeIndex ? "true" : undefined}
-            onClick={() => setActiveIndex(index)}
-            className={`focus-ring inline-flex min-w-max items-center gap-2 rounded-full border px-4 py-2 text-left text-xs transition sm:text-sm ${
-              index === activeIndex
-                ? "border-sky-400/30 bg-sky-400/10 text-sky-200"
-                : "border-white/8 bg-white/[0.025] text-slate-500 hover:border-white/15 hover:text-slate-300"
-            }`}
-          >
-            <span className="font-mono text-[0.62rem] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-            <span>{project.title}</span>
-          </button>
-        ))}
-      </nav>
-
       <Carousel
         items={items}
         activeIndex={activeIndex}

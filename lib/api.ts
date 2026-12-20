@@ -1,8 +1,9 @@
 import type { Types } from "mongoose";
 import { ProjectModel } from "@/lib/models/Project";
+import { ResumeModel } from "@/lib/models/Resume";
 import { TimelineEntryModel } from "@/lib/models/TimelineEntry";
 import { connectToDatabase } from "@/lib/mongodb";
-import type { Project, TimelineEntry } from "@/lib/types";
+import type { Project, ResumeLink, TimelineEntry } from "@/lib/types";
 
 type LeanDoc = {
   _id: Types.ObjectId | string;
@@ -56,4 +57,23 @@ export async function getTimelineEntries(): Promise<TimelineEntry[]> {
     .lean<(LeanDoc & Omit<TimelineEntry, "id">)[]>();
 
   return docs.map(serializeTimelineEntry);
+}
+
+export async function getResume(): Promise<ResumeLink | null> {
+  await connectToDatabase();
+
+  const doc = await ResumeModel.findOne({ enabled: { $ne: false } })
+    .sort({ updatedAt: -1 })
+    .lean<(LeanDoc & Omit<ResumeLink, "id">) | null>();
+
+  if (!doc) {
+    return null;
+  }
+
+  return {
+    id: String(doc._id),
+    url: doc.url ?? "",
+    label: doc.label || "Resume",
+    enabled: doc.enabled ?? true,
+  };
 }

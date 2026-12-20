@@ -32,4 +32,11 @@ export type TimelineEntry = {
   order?: number;
 };
 
+export type ResumeLink = {
+  id?: string;
+  url: string;
+  label: string;
+  enabled?: boolean;
+};
+
 export type ApiResponse<T> = T[] | { data: T[] };

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import { portfolio } from "@/data/portfolio";
 import { ProjectModel } from "@/lib/models/Project";
+import { ResumeModel } from "@/lib/models/Resume";
 import { TimelineEntryModel } from "@/lib/models/TimelineEntry";
 import { connectToDatabase } from "@/lib/mongodb";
 
@@ -40,9 +41,21 @@ async function seed() {
     },
   }));
 
-  const [projectResult, timelineResult] = await Promise.all([
+  const [projectResult, timelineResult, resumeResult] = await Promise.all([
     ProjectModel.bulkWrite(projectOps),
     TimelineEntryModel.bulkWrite(timelineOps),
+    ResumeModel.updateOne(
+      { key: "primary" },
+      {
+        $setOnInsert: {
+          key: "primary",
+          url: portfolio.cv.url,
+          label: portfolio.cv.label || "Resume",
+          enabled: true,
+        },
+      },
+      { upsert: true },
+    ),
   ]);
 
   console.log(
@@ -50,6 +63,9 @@ async function seed() {
   );
   console.log(
     `Seeded timeline entries (upserted: ${timelineResult.upsertedCount}, modified: ${timelineResult.modifiedCount}, matched: ${timelineResult.matchedCount})`,
+  );
+  console.log(
+    `Seeded resume (upserted: ${resumeResult.upsertedCount}, matched: ${resumeResult.matchedCount})`,
   );
 }
 
